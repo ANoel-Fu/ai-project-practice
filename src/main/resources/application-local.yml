@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: yu-ai-agent
+# 临时注释掉，便于大家开发调试和部署（实际填写 PgVector 数据库信息）
+#  datasource:
+#    url: xxx
+#    username: root
+#    password: 123456
+  ai:
+    ollama:
+      base-url: ${llm.base-url:http://localhost:11434}
+      chat:
+        options:
+          model: ${llm.model:qwen2.5-7b-instruct-1m}
+          temperature: ${llm.temperature:0.7}
+    dashscope:
+      enabled: true
+## 临时注释掉，便于大家开发调试和部署（实际需要启动 MCP 服务）
+#    mcp:
+#      client:
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8127
+#        stdio:
+#          servers-configuration: classpath:mcp-servers.json
+# 临时注释掉，便于大家开发调试和部署（实际需要启动 PgVector 数据库）
+#    vectorstore:
+#      pgvector:
+#        index-type: HNSW
+#        dimensions: 1536
+#        distance-type: COSINE_DISTANCE
+#        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+llm:
+  # LM Studio 服务器地址
+  base-url: http://localhost:11434
+  # 或者远程服务器：http://192.168.34.53:1234
+
+  # 模型名称（与 LM Studio 中加载的模型一致）
+  model: qwen2.5-7b-instruct-1m
+
+  # 请求超时时间（秒）
+  timeout: 120
+
+  # 默认最大生成 token 数
+  max-tokens: 2048
+
+  # 默认温度参数（0-1，越高越随机）
+  temperature: 0.7
+
+  # 是否启用流式输出
+  stream: false
+# springdoc-openapi config
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.yupi.yuaiagent.controller
+# knife4j config
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+# searchAPI
+search-api:
+  # 需要替换为你自己的 key
+  api-key: 你的 API Key
+# 修改日志级别，查看 Spring AI 更多调用细节
+logging:
+  level:
+    org.springframework.ai: DEBUG
+  charset:
+    console: UTF-8
+    file: UTF-8

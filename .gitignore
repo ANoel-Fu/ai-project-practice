@@ -1,0 +1,24 @@
+# Java
+*.class
+*.log
+*.jar
+target/
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+# JDK 和安装包
+*.zip
+*.msi
+jdk-*/
+openjdk-*/
+# 日志
+hs_err_pid*.log
+replay_pid*.log
+# Node (如果有前端)
+node_modules/
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
